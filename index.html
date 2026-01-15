@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <!-- Definição de codificação de caracteres -->
+  <meta charset="UTF-8" />
+
+  <!-- Responsividade para dispositivos móveis -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Descrição para SEO -->
+  <meta name="description"
+        content="AmiAmb — Portal dedicado à educação ambiental, denúncias e promoção de boas práticas ambientais." />
+
+  <title>AmiAmb | Portal de Educação Ambiental</title>
+
+  <!-- Ficheiro CSS externo -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ================= CABEÇALHO ================= -->
+  <header class="cabecalho" role="banner">
+    <div class="container">
+
+      <!-- Logotipo / Nome do projeto -->
+      <div class="logo" aria-label="Logotipo AmiAmb">
+        <h1>AmiAmb</h1>
+      </div>
+
+      <!-- Navegação principal -->
+      <nav class="navegacao" role="navigation" aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="sobre-nos.html">Sobre Nós</a></li>
+          <li><a href="denuncias.html">Denúncias</a></li>
+          <li><a href="contactos.html">Contactos</a></li>
+          <li><a href="gestor.html">Gestor</a></li>
+          <li><a href="sobre-ambiente.html">Sobre o Ambiente</a></li>
+        </ul>
+      </nav>
+
+      <!-- ================= LOGIN ================= -->
+      <!-- Formulário de login simples (front-end) -->
+      <form class="login-box" onsubmit="login(); return false;">
+        <!-- Tipo de utilizador -->
+        <select id="tipo" aria-label="Tipo de utilizador" required>
+          <option value="cidadao">Cidadão</option>
+          <option value="parceiro">Parceiro</option>
+          <option value="gestor">Administrador</option>
+        </select>
+
+        <!-- Nome do utilizador -->
+        <input
+          type="text"
+          id="nome"
+          placeholder="Nome do utilizador"
+          aria-label="Nome do utilizador"
+          required
+        />
+
+        <!-- Botão de submissão -->
+        <button type="submit">Entrar</button>
+      </form>
+
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main id="conteudo" role="main">
+
+    <!-- Secção de boas-vindas -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <h2>Bem-vindo ao AmiAmb</h2>
+        <p class="subtitulo">
+          O portal que ajuda você a cuidar, proteger e valorizar o meio ambiente.
+        </p>
+      </div>
+    </section>
+
+    <!-- Secção informativa -->
+    <section id="sobre-meio-ambiente" class="conteudo">
+      <div class="container">
+        <h3>O que é o meio ambiente?</h3>
+
+        <p>
+          O meio ambiente é o conjunto de elementos, processos e dinâmicas biológicas,
+          físicas e químicas que criam e mantêm as condições necessárias para a vida
+          no planeta Terra.
+        </p>
+
+        <p>
+          Inclui a biosfera, hidrosfera, atmosfera, litosfera e também as interações
+          humanas, sociais, culturais e económicas.
+        </p>
+      </div>
+    </section>
+
+    <!-- Secção de alerta ambiental -->
+    <section id="alerta" class="alerta">
+      <div class="container">
+        <h3>Impactos negativos das ações humanas</h3>
+
+        <p>
+          Práticas humanas inadequadas têm causado impactos ambientais significativos,
+          colocando em risco ecossistemas e espécies.
+        </p>
+
+        <p class="cta">
+          Não permita que isso continue.
+          <a href="denuncias.html">Faça uma denúncia</a>
+          e contribua para a proteção do planeta.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2025 AmiAmb. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <!-- Script externo responsável pelo login -->
+  <script src="auth.js"></script>
+
+</body>
+</html>
+

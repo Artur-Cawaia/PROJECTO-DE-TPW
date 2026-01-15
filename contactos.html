@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <!-- =============================
+       Metadados e configurações
+       ============================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Página de contactos da AmiAmb. Entre em contacto connosco para informações, sugestões ou parcerias ambientais." />
+
+  <title>AmiAmb | Contactos</title>
+
+  <!-- Folha de estilos principal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =============================
+       Cabeçalho e navegação
+       ============================= -->
+  <header class="cabecalho" role="banner">
+    <div class="container">
+      <div class="logo" aria-label="Logotipo AmiAmb">
+        <h1>AmiAmb</h1>
+      </div>
+
+      <nav class="navegacao" role="navigation" aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sobre-nos.html">Sobre Nós</a></li>
+          <li><a href="denuncias.html">Denúncias</a></li>
+          <li><a href="contactos.html" aria-current="page">Contactos</a></li>
+          <li><a href="gestor.html">Gestor</a></li>
+          <li><a href="sobre-ambiente.html">Sobre o Ambiente</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =============================
+       Conteúdo principal
+       ============================= -->
+  <main id="conteudo" role="main">
+
+    <!-- Introdução -->
+    <section class="conteudo">
+      <div class="container">
+        <h2>Contacte-nos</h2>
+        <p>
+          Tem dúvidas, sugestões ou deseja estabelecer uma parceria com a AmiAmb?
+          Utilize os contactos abaixo ou preencha o formulário para falar connosco.
+        </p>
+      </div>
+    </section>
+
+    <!-- Informações de contacto -->
+    <section class="conteudo">
+      <div class="container">
+        <h3>Informações de contacto</h3>
+        <ul>
+          <li><strong>Email:</strong> contacto@amiamb.org</li>
+          <li><strong>Telefone:</strong> +244 900 000 000</li>
+          <li><strong>Endereço:</strong> Luanda, Angola</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Formulário de contacto -->
+    <section class="conteudo">
+      <div class="container">
+        <h3>Formulário de contacto</h3>
+
+        <form action="#" method="post" class="form-denuncia">
+          <!-- Nome -->
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Digite o seu nome" required />
+          </div>
+
+          <!-- Email -->
+          <div class="campo">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="exemplo@email.com" required />
+          </div>
+
+          <!-- Assunto -->
+          <div class="campo">
+            <label for="assunto">Assunto</label>
+            <input type="text" id="assunto" name="assunto" placeholder="Motivo do contacto" required />
+          </div>
+
+          <!-- Mensagem -->
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva a sua mensagem" required></textarea>
+          </div>
+
+          <!-- Botão -->
+          <div class="campo">
+            <button type="submit">Enviar mensagem</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Navegação de retorno -->
+    <section class="conteudo">
+      <div class="container">
+        <p class="voltar">
+          Voltar à <a href="index.html">página inicial</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =============================
+       Rodapé
+       ============================= -->
+  <footer class="rodape" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2025 AmiAmb. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

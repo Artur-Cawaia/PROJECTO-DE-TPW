@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <!-- =============================
+       Configurações básicas do documento
+       ============================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Página de denúncias ambientais da AmiAmb. Denuncie más práticas ambientais e contribua para a proteção do meio ambiente." />
+
+  <title>AmiAmb | Denúncias Ambientais</title>
+
+  <!-- Folha de estilos principal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =============================
+       Cabeçalho e navegação principal
+       ============================= -->
+  <header class="cabecalho" role="banner">
+    <div class="container">
+      <div class="logo" aria-label="Logotipo AmiAmb">
+        <h1>AmiAmb</h1>
+      </div>
+
+      <nav class="navegacao" role="navigation" aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sobre-nos.html">Sobre Nós</a></li>
+          <li><a href="denuncias.html" aria-current="page">Denúncias</a></li>
+          <li><a href="contactos.html">Contactos</a></li>
+          <li><a href="gestor.html">Gestor</a></li>
+          <li><a href="sobre-ambiente.html">Sobre o Ambiente</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<h2>Painel do Cidadão</h2>
+
+  <!-- =============================
+       Conteúdo principal da página
+       ============================= -->
+  <main id="conteudo" role="main">
+
+    <!-- Introdução teórica -->
+    <section class="conteudo">
+      <div class="container">
+        <h2>Más práticas ambientais</h2>
+        <p>
+          As más práticas ambientais são comportamentos humanos que causam danos ao meio
+          ambiente, afetando negativamente os ecossistemas, a biodiversidade e a qualidade
+          de vida das populações.
+        </p>
+        <p>
+          Entre essas práticas destacam-se o desmatamento ilegal, a poluição do ar, da água
+          e do solo, bem como a exploração excessiva dos recursos naturais, que contribuem
+          para o agravamento das mudanças climáticas.
+        </p>
+        <p>
+          A denúncia é uma ferramenta essencial para combater esses problemas e promover
+          um desenvolvimento mais sustentável.
+        </p>
+      </div>
+    </section>
+
+    <!-- Chamada para ação -->
+    <section class="alerta">
+      <div class="container">
+        <h2>Não seja cúmplice. Denuncie!</h2>
+        <p>Preencha o formulário abaixo e faça a sua parte na proteção ambiental.</p>
+      </div>
+    </section>
+
+    <!-- =============================
+         Formulário de denúncia
+         ============================= -->
+    <section class="conteudo">
+      <div class="container">
+        <form action="#" method="post" class="form-denuncia">
+
+
+          <!-- Tipo de denúncia -->
+          <div class="campo">
+            <label for="tipo">Tipo de denúncia</label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Selecione uma opção</option>
+              <option value="poluicao">Poluição</option>
+              <option value="desmatamento">Desmatamento</option>
+              <option value="pesca">Pesca predatória</option>
+              <option value="mineracao">Mineração ilegal</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>        
+
+                
+    </section>
+  </main>
+
+<div class="box">
+  <textarea id="descricao" placeholder="Descrição da denúncia"></textarea>
+  <input type="file" id="imagem">
+  <button onclick="criarDenuncia()">Submeter Denúncia</button>
+</div>
+
+<h3>Denúncias Públicas</h3>
+<ul id="lista"></ul>
+<p class="voltar">
+          Voltar à <a href="index.html">página inicial</a>.
+ </p>
+<script src="denuncias.js"></script>
+</body>
+</html>

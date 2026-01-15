@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <!-- =============================
+       Metadados e configurações da pagina do administrador
+       por: Artur Catabola, Nelson, Martinho Julião e Estevão Sobral
+       ============================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Área restrita para administradores da plataforma AmiAmb." />
+
+  <title>AmiAmb | Login do Administrador</title>
+
+  <!-- Folha de estilos principal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =============================
+       Cabeçalho
+       ============================= -->
+  <header class="cabecalho" role="banner">
+    <div class="container">
+      <div class="logo">
+        <h1>AmiAmb</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- =============================
+       Conteúdo principal
+       ============================= -->
+  <main class="conteudo" role="main">
+    <div class="container">
+      <section class="login-admin">
+        <h2>Área Administrativa</h2>
+        <p>
+          Acesso restrito aos administradores da plataforma AmiAmb.
+          Por favor, insira as suas credenciais.
+        </p>
+
+        <!-- Formulário de login -->
+        <form action="#" method="post" class="form-login">
+          <!-- Utilizador -->
+          <div class="campo">
+            <label for="usuario">Nome de utilizador</label>
+            <input type="text" id="usuario" name="usuario" placeholder="Digite o seu utilizador" required />
+          </div>
+
+          <!-- Palavra-passe -->
+          <div class="campo">
+            <label for="senha">Palavra-passe</label>
+            <input type="password" id="senha" name="senha" placeholder="Digite a sua palavra-passe" required />
+          </div>
+
+          <!-- Botão de entrar -->
+          <div class="campo">
+            <button type="submit">Entrar</button>
+          </div>
+        </form>
+
+        <!-- Aviso de segurança da pagina do administrador -->
+        <p class="aviso">
+          ⚠️ Esta área é restrita. Tentativas de acesso não autorizado podem ser registadas.
+        </p>
+
+        <!-- Voltar a pagina principal -->
+        <p class="voltar">
+          Voltar à <a href="index.html">página inicial</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <!-- =============================
+       Rodapé do site
+       ============================= -->
+  <footer class="rodape" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2025 AmiAmb. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

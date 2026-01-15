@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema Administrativo da AmiAmb com funcionalidades de gestão de parceiros, administradores e denúncias.">
+  <title>AmiAmb | Login e Administração</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#eef2f5; }
+    .container { max-width: 1000px; margin: 2rem auto; background: #fff; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    h2, h3 { color:#2b7a0b; }
+    .btn { padding: 0.6rem 1.2rem; margin: 0.5rem 0; background:#2b7a0b; color:#fff; border:none; border-radius:5px; cursor:pointer; transition: 0.3s; }
+    .btn:hover { background:#1d4f00; }
+    .campo { margin-bottom:1rem; }
+    input, select, textarea { width:100%; padding:0.6rem; margin-top:0.3rem; border-radius:5px; border:1px solid #ccc; }
+    textarea { resize:none; }
+    table { width:100%; border-collapse:collapse; margin-top:1rem; background:#f9f9f9; }
+    th, td { padding:0.6rem; border:1px solid #ccc; text-align:left; }
+    th { background:#2b7a0b; color:#fff; }
+    .menu-admin { display:flex; flex-wrap: wrap; justify-content: space-between; margin-bottom:1rem; background:#d8e4d5; padding:0.5rem; border-radius:6px; }
+    .menu-admin button { flex:1 1 18%; margin:0.3rem; }
+    .secao-admin { padding:1rem; border-top:1px solid #ccc; }
+    .mensagem { color:#2b7a0b; font-weight:bold; margin-top:0.5rem; }
+    .erro { color: #d8000c; font-weight:bold; margin-top:0.5rem; }
+    .filtro { margin-top:0.5rem; padding:0.5rem; width:200px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Bem-vindo ao Sistema AmiAmb</h2>
+    <div id="login-section">
+      <button class="btn" onclick="mostrarLogin('admin')">Login Administrador</button>
+      <button class="btn" onclick="mostrarLogin('cidadao')">Cadastro de Cidadão</button>
+
+      <div id="form-login" style="display:none; margin-top:1rem;">
+        <h3 id="form-title"></h3>
+        <div class="campo">
+          <label for="usuario">Nome de usuário</label>
+          <input type="text" id="usuario" placeholder="Digite o nome de usuário">
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="Digite a senha">
+        </div>
+        <p id="msg-login" class="erro"></p>
+        <button class="btn" onclick="processLogin()">Entrar</button>
+      </div>
+    </div>
+
+    <div id="admin-panel" style="display:none; margin-top:2rem;">
+      <h2>Painel do Administrador</h2>
+      <div class="menu-admin">
+        <button onclick="mostrarSecao('novo-parceiro')">Cadastrar Parceiro</button>
+        <button onclick="mostrarSecao('novo-admin')">Adicionar Administrador</button>
+        <button onclick="mostrarSecao('denuncias')">Estado das Denúncias</button>
+        <button onclick="mostrarSecao('usuarios')">Visualizar Usuários</button>
+        <button onclick="mostrarSecao('noticias')">Menu de Notícias</button>
+      </div>
+
+      <div id="novo-parceiro" class="secao-admin" style="display:none;">
+        <h3>Cadastrar Novo Parceiro</h3>
+        <div class="campo">
+          <label>Nome do parceiro</label>
+          <input type="text" id="parceiro-nome" placeholder="Digite o nome do parceiro">
+        </div>
+        <button class="btn" onclick="cadastrarParceiro()">Cadastrar</button>
+        <p id="mensagem-parceiro" class="mensagem"></p>
+      </div>
+
+      <div id="novo-admin" class="secao-admin" style="display:none;">
+        <h3>Adicionar Novo Administrador</h3>
+        <div class="campo">
+          <label>Nome do Administrador</label>
+          <input type="text" id="admin-nome" placeholder="Digite o nome">
+        </div>
+        <div class="campo">
+          <label>Senha</label>
+          <input type="password" id="admin-senha" placeholder="Digite a senha">
+        </div>
+        <button class="btn" onclick="adicionarAdmin()">Adicionar</button>
+        <p id="mensagem-admin" class="mensagem"></p>
+      </div>
+
+      <div id="denuncias" class="secao-admin" style="display:none;">
+        <h3>Estado das Denúncias</h3>
+        <select id="filtro-denuncias" class="filtro" onchange="carregarDenuncias()">
+          <option value="todas">Todas</option>
+          <option value="Pendente">Pendentes</option>
+          <option value="Resolvido">Resolvidas</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Cidadão</th><th>Descrição</th><th>Estado</th></tr>
+          </thead>
+          <tbody id="lista-denuncias"></tbody>
+        </table>
+      </div>
+
+      <div id="usuarios" class="secao-admin" style="display:none;">
+        <h3>Usuários Cadastrados</h3>
+        <table>
+          <thead>
+            <tr><th>Tipo</th><th>Nome</th></tr>
+          </thead>
+          <tbody id="lista-usuarios"></tbody>
+        </table>
+      </div>
+
+      <div id="noticias" class="secao-admin" style="display:none;">
+        <h3>Menu de Notícias</h3>
+        <textarea id="nova-noticia" rows="4" placeholder="Digite a notícia..."></textarea>
+        <button class="btn" onclick="adicionarNoticia()">Adicionar Notícia</button>
+        <ul id="lista-noticias"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function mostrarLogin(tipo){
+      const form = document.getElementById('form-login');
+      form.style.display='block';
+      document.getElementById('form-title').innerText=tipo==='admin'?'Login do Administrador':'Cadastro de Cidadão';
+    }
+
+    function processLogin(){
+      const usuario=document.getElementById('usuario').value.trim();
+      const senha=document.getElementById('senha').value.trim();
+      const msg=document.getElementById('msg-login');
+      if(!usuario||!senha){
+        msg.innerText='Por favor, preencha todos os campos.';
+        return;
+      }
+      msg.innerText='';
+      document.getElementById('login-section').style.display='none';
+      document.getElementById('admin-panel').style.display='block';
+      alert(`Login efetuado com sucesso! Bem-vindo, ${usuario}`);
+    }
+
+    function mostrarSecao(id){
+      document.querySelectorAll('.secao-admin').forEach(s=>s.style.display='none');
+      document.getElementById(id).style.display='block';
+      if(id==='denuncias') carregarDenuncias();
+      if(id==='usuarios') carregarUsuarios();
+    }
+
+    const parceiros=[], administradores=[], denuncias=[
+      {id:1, cidadao:'João', descricao:'Poluição do rio', estado:'Pendente'},
+      {id:2, cidadao:'Maria', descricao:'Desmatamento', estado:'Resolvido'}
+    ];
+    const noticias=[], cidadaos=['João','Maria','Pedro'];
+
+    function cadastrarParceiro(){
+      const nome=document.getElementById('parceiro-nome').value.trim();
+      if(nome){
+        parceiros.push(nome);
+        document.getElementById('mensagem-parceiro').innerText=`Parceiro ${nome} cadastrado com sucesso!`;
+        document.getElementById('parceiro-nome').value='';
+      }
+    }
+
+    function adicionarAdmin(){
+      const nome=document.getElementById('admin-nome').value.trim();
+      const senha=document.getElementById('admin-senha').value.trim();
+      if(nome && senha){
+        administradores.push({nome, senha});
+        document.getElementById('mensagem-admin').innerText=`Administrador ${nome} adicionado com sucesso!`;
+        document.getElementById('admin-nome').value='';
+        document.getElementById('admin-senha').value='';
+      }
+    }
+
+    function carregarDenuncias(){
+      const tbody=document.getElementById('lista-denuncias');
+      tbody.innerHTML='';
+      const filtro=document.getElementById('filtro-denuncias').value;
+      denuncias.filter(d=>filtro==='todas'||d.estado===filtro)
+               .forEach(d=>tbody.innerHTML+=`<tr><td>${d.id}</td><td>${d.cidadao}</td><td>${d.descricao}</td><td>${d.estado}</td></tr>`);
+    }
+
+    function carregarUsuarios(){
+      const tbody=document.getElementById('lista-usuarios');
+      tbody.innerHTML='';
+      administradores.forEach(a=>tbody.innerHTML+=`<tr><td>Administrador</td><td>${a.nome}</td></tr>`);
+      cidadaos.forEach(c=>tbody.innerHTML+=`<tr><td>Cidadão</td><td>${c}</td></tr>`);
+    }
+
+    function adicionarNoticia(){
+      const texto=document.getElementById('nova-noticia').value.trim();
+      if(texto){
+        noticias.push(texto);
+        const li=document.createElement('li');
+        li.innerText=texto;
+        document.getElementById('lista-noticias').appendChild(li);
+        document.getElementById('nova-noticia').value='';
+      }
+    }
+  </script>
+</body>
+</html>

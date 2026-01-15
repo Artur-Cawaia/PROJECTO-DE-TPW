@@ -1,0 +1,148 @@
+Readme
+ AmiAmb — Portal de Educação e Denúncias Ambientais
+📌 Descrição do Projeto
+
+O AmiAmb é um portal web educativo dedicado à proteção do meio ambiente, promovendo a educação ambiental, a consciencialização cidadã e a denúncia de más práticas ambientais.
+
+O projeto foi desenvolvido em HTML, CSS e JavaScript (front-end), com foco em boas práticas de acessibilidade, organização semântica e facilidade de utilização.
+
+🧩 Funcionalidades Principais
+🏠 Página Inicial (index.html)
+
+Apresentação do portal AmiAmb
+
+Informação educativa sobre o meio ambiente
+
+Chamada à ação para denúncias ambientais
+
+Sistema de login simples (front-end):
+
+Cidadão
+
+Parceiro
+
+Administrador
+
+🚨 Página de Denúncias (denuncias.html)
+
+Área destinada aos cidadãos
+
+Informação sobre más práticas ambientais
+
+Formulário de denúncia ambiental
+
+Upload opcional de imagem
+
+Lista pública de denúncias
+
+Objetivo: permitir que qualquer cidadão contribua para a proteção ambiental através da denúncia responsável.
+
+🔐 Área Administrativa (gestor.html)
+
+Página de acesso restrito para administradores
+
+Formulário de login administrativo
+
+Aviso de segurança
+
+⚠️ Nota: o login é apenas demonstrativo (front-end), sem validação real em base de dados.
+
+🗂️ Estrutura de Ficheiros
+AmiAmb/
+│
+├── index.html        # Página inicial do portal
+├── denuncias.html    # Página de denúncias ambientais
+├── gestor.html       # Área administrativa
+├── style.css         # Estilos globais do site
+├── denuncias.js      # Lógica das denúncias (JS)
+├── auth.js           # Script de autenticação simples
+├── sobre-nos.html    # Resumo do projecto AmiAmbi
+├── sobre-ambiente    # Descrição basica do meio Ambiente
+├── contactos.html    # Fale connosco
+
+└── README.md         # Documentação do projeto
+🛠️ Tecnologias Utilizadas
+
+HTML5 — Estrutura semântica
+
+CSS3 — Estilização e layout responsivo
+
+JavaScript (Vanilla) — Interatividade e lógica do sistema
+
+♿ Acessibilidade
+
+O projeto segue boas práticas de acessibilidade:
+
+Uso de aria-label
+
+Estrutura semântica (header, main, section, footer)
+
+Compatibilidade com leitores de ecrã
+
+🚀 Como Executar o Projeto
+
+Faça o download ou clone do repositório
+
+Abra o ficheiro index.html num navegador moderno
+
+Navegue pelas páginas usando o menu
+
+Não é necessário servidor — projeto totalmente front-end.
+
+🔮 Melhorias Futuras
+
+Base de dados real para denúncias
+
+Autenticação segura
+
+Painel administrativo funcional
+
+Filtros e estados de denúncias
+
+Denúncia anónima
+Upload de fotos
+Geolocalização (coordenadas ou mapa interativo)
+Painel da equipa ambiental com gestão de denúncias
+Chat simples entre denunciante e técnico
+Integração com backend MongoDB: users, reports, messages (ou MySQL ou outro SGBD como Node.js)
+
+👥 Autores
+
+Projeto desenvolvido por:
+
+Artur Catabola
+
+Nelson
+
+Martinho Julião
+
+Estevão Sobral
+
+📄 Licença
+
+Este projeto é de uso académico e educativo.
+
+© 2025 — AmiAmb. Todos os direitos reservados.
+
+Pronto ✅
+Criei um README.md completo, profissional e bem estruturado, adequado para entrega académica, GitHub ou documentação do projeto.
+
+📄 O README inclui:
+
+Descrição clara do projeto AmiAmb
+
+Funcionalidades de cada página
+
+Estrutura de ficheiros
+
+Tecnologias utilizadas
+
+Acessibilidade
+
+Instruções de execução
+
+Melhorias futuras
+
+Autores
+
+Licença
